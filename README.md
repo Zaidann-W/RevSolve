@@ -1,10 +1,37 @@
 ﻿# RevSolve
 
-RevSolve adalah toolkit *reverse engineering* dan triage biner untuk CTF yang dibangun sebagai
-*modular monolith* dengan inti yang tidak terikat pada satu engine analisis. Versi **v0.1**
-berfokus pada fondasi yang aman dan dapat diuji: identifikasi format berbasis tanda tangan
-(*magic bytes*), ekstraksi metadata pasif untuk ELF, PE, dan Mach-O melalui adapter LIEF,
-diagnostik engine, serta laporan JSON terstruktur.
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/Zaidann-W/RevSolve/releases)
+[![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**RevSolve adalah CLI Python untuk triage biner statis dan reverse engineering/CTF.**
+Tool ini mendeteksi format dari magic bytes, membaca metadata ELF/PE/Mach-O, menghitung SHA-256
+dan entropi, lalu membuat laporan teks atau JSON. File yang dianalisis **tidak pernah dijalankan**
+dan tool ini **tidak memakai jaringan** saat triage.
+
+## Download & install cepat
+
+Cukup butuh **Python 3.11+**. Tidak perlu Git.
+
+1. Klik **[Download ZIP](https://github.com/Zaidann-W/RevSolve/archive/refs/heads/main.zip)**.
+2. Ekstrak ZIP, lalu buka foldernya.
+3. Windows: jalankan `install.cmd` (atau klik dua kali).
+   Linux/macOS: jalankan `sh install.sh`.
+4. Jalankan RevSolve:
+   - Windows: `.\revsolve.cmd --help`
+   - Linux/macOS: `./revsolve.sh --help`
+
+Installer membuat virtual environment `.venv` dan memasang RevSolve beserta LIEF. Tidak ada
+perubahan pada Python global.
+
+Atau lewat Git:
+
+```powershell
+git clone https://github.com/Zaidann-W/RevSolve.git
+cd RevSolve
+.\install.cmd
+.\revsolve.cmd doctor
+```
 
 RevSolve v0.1 **tidak pernah menjalankan file yang dianalisis**. Semua operasi triage bersifat
 statis dan tidak menggunakan jaringan.
@@ -45,11 +72,11 @@ Lihat [docs/supported-formats.md](docs/supported-formats.md) untuk matriks dukun
 - Git (opsional, untuk kontrol versi).
 - Tidak ada dependensi sistem tambahan untuk fitur inti.
 
-## Instalasi
+## Instalasi manual
 
-Jalankan dari akar repositori.
+Installer cepat di atas menjalankan langkah ini secara otomatis.
 
-### Instalasi pengembangan (disarankan)
+### Pengguna
 
 ```bash
 python -m venv .venv
@@ -58,24 +85,21 @@ python -m venv .venv
 # Linux/macOS:        source .venv/bin/activate
 
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-```
-
-Jika perintah `python` tidak tersedia di Windows, gunakan `py -3.14 -m venv .venv` untuk membuat
-virtual environment, lalu jalankan `.venv\Scripts\python.exe -m pip install -e ".[dev]"`.
-
-Ekstra `dev` memasang Typer, Rich, Pydantic, LIEF, pytest, Ruff, dan mypy.
-
-### Instalasi dengan dukungan analisis native
-
-```bash
 python -m pip install -e ".[analysis]"
 ```
 
 Ekstra `analysis` memasang LIEF. Tanpa LIEF, perintah tetap berjalan, tetapi parsing metadata
 ELF/PE/Mach-O dilaporkan sebagai `Unavailable`.
 
-### Instalasi inti saja
+### Pengembangan
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Ekstra `dev` memasang Typer, Rich, Pydantic, LIEF, pytest, Ruff, dan mypy.
+
+### Inti saja
 
 ```bash
 python -m pip install -e .
@@ -280,7 +304,7 @@ Fixture biner sintetis di `tests/fixtures/` dapat dibangun ulang dengan:
 python tests/fixtures/generate_fixtures.py
 ```
 
-Status pengujian pada lingkungan pengembangan (Python 3.14.5, LIEF 1.0.0): 205 test lulus,
+Status pengujian pada lingkungan pengembangan (Python 3.14.5, LIEF 1.0.0): 206 test lulus,
 Ruff bersih, dan mypy bersih untuk 31 file sumber.
 
 ## Dokumentasi
