@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "revsolve"
+version = "0.1.0"
+description = "Universal reverse engineering and CTF binary triage toolkit (v0.1 foundation)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "RevSolve Contributors" }]
+keywords = ["reverse-engineering", "ctf", "binary-analysis", "triage", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.15,<1.0",
+    "rich>=13.0,<16.0",
+    "pydantic>=2.7,<3.0",
+]
+
+[project.optional-dependencies]
+analysis = ["lief>=1.0,<2.0"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "lief>=1.0,<2.0",
+]
+
+[project.scripts]
+revsolve = "revsolve.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/revsolve"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PTH", "RUF"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/revsolve"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
